@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthony Padilla — Food, Drink & Culture</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Dancing+Script:wght@400&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F8F5F0;
+    --warm-white: #FEFCF9;
+    --charcoal: #1C1C1A;
+    --stone: #6B6560;
+    --agave: #3D6B4F;
+    --agave-light: #EBF2EE;
+    --gold: #B8862A;
+    --gold-light: #F5EDD8;
+    --border: #E2DDD8;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--warm-white); color: var(--charcoal); font-family: 'Inter', system-ui, sans-serif; font-weight: 300; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(254,252,249,0.93); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--charcoal); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--charcoal); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 7rem 2rem 4rem; background: var(--cream); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -10%; right: -5%; width: 50%; height: 120%; background: linear-gradient(135deg, var(--agave-light) 0%, var(--gold-light) 100%); border-radius: 40% 0 0 40%; opacity: 0.45; z-index: 0; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+  .hero-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--agave); margin-bottom: 1.25rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 4.5vw, 4rem); font-weight: 600; line-height: 1.1; color: var(--charcoal); margin-bottom: 1.5rem; }
+  .hero-title em { font-style: italic; font-weight: 400; color: var(--agave); }
+  .hero-sub { font-size: 1rem; color: var(--stone); max-width: 420px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-cta { display: inline-block; background: var(--charcoal); color: var(--warm-white); text-decoration: none; padding: 0.85rem 2rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.2s; }
+  .hero-cta:hover { background: var(--agave); }
+  .hero-photo { aspect-ratio: 4/5; border-radius: 2px; overflow: hidden; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+  /* QUOTE */
+  .quote-section { padding: 3.5rem 2rem; text-align: center; background: var(--agave-light); }
+  .quote-text { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-style: italic; font-weight: 400; color: var(--charcoal); max-width: 720px; margin: 0 auto 1.25rem; line-height: 1.55; }
+  .quote-attr { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--agave); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  section:nth-of-type(even) { background: var(--cream); }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--agave); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 600; line-height: 1.15; color: var(--charcoal); margin-bottom: 2.5rem; }
+  .section-title em { font-style: italic; font-weight: 400; color: var(--agave); }
+  .divider { width: 40px; height: 2px; background: var(--agave); margin-bottom: 2rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .two-col.reverse { direction: rtl; }
+  .two-col.reverse > * { direction: ltr; }
+  .section-body p { font-size: 0.98rem; color: var(--stone); line-height: 1.85; margin-bottom: 1.25rem; }
+  .section-body p:last-child { margin-bottom: 0; }
+  .section-body p strong { color: var(--charcoal); font-weight: 500; }
+  .section-image { aspect-ratio: 4/5; border-radius: 2px; overflow: hidden; }
+  .section-image img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* PHOTO GRID */
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 3rem; }
+  .photo-grid-item { aspect-ratio: 1; overflow: hidden; border-radius: 2px; }
+  .photo-grid-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .photo-grid-item:hover img { transform: scale(1.04); }
+
+  /* TEQUILA */
+  .tequila-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-top: 3rem; }
+  .tequila-card { background: var(--warm-white); border: 1px solid var(--border); padding: 1.5rem; position: relative; }
+  .tequila-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--agave); }
+  .tequila-region { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .tequila-nom { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.4rem; }
+  .tequila-brands { font-size: 0.8rem; color: var(--stone); line-height: 1.6; }
+
+  /* TRAVELS */
+  .travels-mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 0.75rem; margin-top: 3rem; }
+  .travel-cell { overflow: hidden; border-radius: 2px; position: relative; }
+  .travel-cell:first-child { grid-row: span 2; }
+  .travel-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .travel-cell:hover img { transform: scale(1.04); }
+  .travel-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(28,28,26,0.72)); color: white; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; padding: 1.5rem 0.85rem 0.65rem; }
+
+  /* TRAVELS ROW 2 */
+  .travels-row2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
+  .travels-row2 .travel-cell { height: 200px; }
+  .travels-row2 .travel-cell:first-child { grid-row: span 1; }
+
+  /* OJOANEJO */
+  .ojo-section { background: var(--charcoal) !important; }
+  .ojo-section .section-eyebrow { color: var(--gold); }
+  .ojo-section .section-title { color: var(--cream); }
+  .ojo-section .section-title em { color: var(--gold); }
+  .ojo-section .section-body p { color: rgba(248,245,240,0.68); }
+  .ojo-section .section-body p strong { color: var(--cream); }
+  .ojo-section .divider { background: var(--gold); }
+  .ojo-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--gold); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; margin-top: 1.5rem; border-bottom: 1px solid var(--gold); padding-bottom: 2px; transition: opacity 0.2s; }
+  .ojo-link:hover { opacity: 0.7; }
+  .ojo-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 3rem; }
+  .ojo-post { aspect-ratio: 9/16; overflow: hidden; border-radius: 2px; }
+  .ojo-post img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .ojo-logo-wrap { display: flex; justify-content: center; margin-bottom: 2rem; }
+  .ojo-logo-wrap img { width: 220px; height: 220px; object-fit: contain; filter: invert(1); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-intro { font-size: 0.98rem; color: var(--stone); line-height: 1.85; margin-bottom: 2.5rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--charcoal); font-size: 0.93rem; transition: color 0.2s; }
+  .contact-item:hover { color: var(--agave); }
+  .contact-icon { width: 40px; height: 40px; background: var(--cream); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-icon svg { width: 16px; height: 16px; }
+  .contact-box { background: var(--cream); border: 1px solid var(--border); padding: 2rem; }
+  .contact-box h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .contact-box p { font-size: 0.88rem; color: var(--stone); line-height: 1.75; margin-bottom: 1.25rem; }
+  .tag { display: inline-block; background: var(--agave-light); color: var(--agave); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; margin: 0.2rem; }
+
+  /* FOOTER */
+  footer { background: var(--charcoal); color: rgba(248,245,240,0.4); text-align: center; padding: 2rem; font-size: 0.78rem; letter-spacing: 0.05em; }
+  footer span { color: rgba(248,245,240,0.7); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    section { padding: 2.5rem 1.25rem; }
+    .hero-inner, .two-col, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .two-col.reverse { direction: ltr; }
+    .tequila-grid { grid-template-columns: 1fr; }
+    .travels-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .travel-cell:first-child { grid-row: span 1; }
+    .travels-mosaic .travel-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .travels-row2 { grid-template-columns: 1fr 1fr; }
+    .travels-row2 .travel-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .ojo-posts { grid-template-columns: 1fr 1fr; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid .photo-grid-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .nav-links { display: none; }
+  }
+
+  .contact-tag {
+    display: inline-block;
+    background: var(--agave-light);
+    color: var(--agave);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    margin: 0.2rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about" class="nav-name">Anthony Padilla</a>
+  <a href="https://drive.google.com/file/d/1NAge5w-FtrZmdDXu3yQaqYqNHvoEPPxd/view?usp=sharing" target="_blank" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--agave); border:1px solid var(--agave); padding:0.4rem 0.9rem; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='var(--agave)';this.style.color='var(--cream)'" onmouseout="this.style.background='transparent';this.style.color='var(--agave)'">Resume</a>
+  <ul class="nav-links">
+    <li><a href="#roots">Roots</a></li>
+    <li><a href="#tequila">Tequila</a></li>
+    <li><a href="#travels">Travels</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-inner">
+    <div class="reveal">
+      <p class="hero-label">Food, Drink &amp; Culture Enthusiast</p>
+      <h1 class="hero-title">Passion rooted in <em>culture,</em> craft, and community.</h1>
+      <p class="hero-sub">I'm Anthony Padilla — a Mexican American from Southern California with family roots in Jalisco. My love for food and drink is something I was born into and have spent my life deepening through travel and an obsession with quality and tradition.</p>
+      <a href="#contact" class="hero-cta">Get in Touch</a>
+    </div>
+    <div class="hero-photo reveal">
+      <img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img1.jpeg" alt="Anthony Padilla in Oaxaca">
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <p class="quote-text reveal">"There is nothing more important in a Mexican restaurant than the tortilla — and it should always be freshly made."</p>
+  <p class="quote-attr reveal">— Anthony Padilla</p>
+</div>
+
+<!-- ROOTS -->
+<section id="roots">
+  <div class="section-inner">
+    <div class="two-col">
+      <div class="section-body reveal">
+        <p class="section-eyebrow">Where It All Begins</p>
+        <h2 class="section-title">Deeply rooted in <em>culture</em> and tradition.</h2>
+        <div class="divider"></div>
+        <p>My passion for food started in a family kitchen surrounded by extraordinary cooks. Fruit, freshly made dishes, drinks around the table — these are the memories that shaped everything.</p>
+        <p>I have vivid memories of trying jicama and guavas for the first time. Now I get genuinely excited every year when guava season arrives. <strong>That connection to fresh, seasonal, high-quality ingredients never left me.</strong></p>
+        <p>Many in my family have a green thumb, and so do I. Growing food, knowing where it comes from, and respecting traditional methods are values I carry into everything.</p>
+        <p>One of my favorite restaurants is a hole-in-the-wall my grandmother has been going to for nearly 40 years. Nothing fancy — just honest food anchored by the best fresh tortillas you'll ever taste.</p>
+        <p>My dream: an outdoor kitchen, a garden, and some animals. The full circle.</p>
+      </div>
+      <div class="section-image reveal">
+        <img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img2.jpeg" alt="Grandmother reaching for tortillas">
+      </div>
+    </div>
+    <div class="photo-grid reveal">
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img3.jpeg" alt="Grilling with family"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img4.jpeg" alt="Making tamales together"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img5.jpeg" alt="Fresh limes from the garden"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img6.jpg" alt="Traditional fish plate"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img7.jpeg" alt="Making tortillas in the kitchen"></div>
+      <div class="photo-grid-item" style="background: var(--agave-light); display:flex; align-items:center; justify-content:center; padding:2rem; text-align:center;">
+        <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; color:var(--agave); line-height:1.6;">"Food, fruit, and drinks — that's our love language."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEQUILA -->
+<section id="tequila" style="background: var(--cream);">
+  <div class="section-inner">
+    <div class="two-col reverse">
+      <div class="section-body reveal">
+        <p class="section-eyebrow">The Craft of Agave</p>
+        <h2 class="section-title">A collector's eye for <em>additive-free</em> tequila.</h2>
+        <div class="divider"></div>
+        <p>About five years ago I started collecting tequila. Like many, I began with mainstream brands — but over time I found my way to the world of <strong>additive-free, traditionally produced tequila</strong>, and everything changed.</p>
+        <p>It fits how I already think about food — quality ingredients, traditional methods, nothing artificial. When I learned most commercial tequilas contain additives like caramel coloring and glycerin, I never looked back.</p>
+        <p>Today I track tequilas by NOM number — the official identifier assigned to each distillery in Mexico —. <strong>I've visited Tequila, Jalisco multiple times</strong> and seen firsthand how the best producers work. My favorite thing about tequila isn't collecting — it's the sharing. I'm known in my family as the tequila guy, and I wouldn't have it any other way.</p>
+      </div>
+      <div class="section-image reveal">
+        <img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img8.jpeg" alt="Tequila collection on shelves">
+      </div>
+    </div>
+
+    <div class="photo-grid reveal" style="margin-top:3rem;">
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img9.jpg" alt="G4, Aguasol, ArteNOM bottles"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img10.jpg" alt="Yeyo cocktail with grapefruit"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img11.jpeg" alt="Fortaleza and Mijenta bottles"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img12.jpeg" alt="Sharing tequila with family"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img13.jpeg" alt="Parents thank you for sharing Montagave"></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img14.jpeg" alt="Birthday haul of bottles"></div>
+    </div>
+
+    <div style="margin-top:4rem;">
+      <p class="section-eyebrow reveal" style="margin-bottom:1rem;">Distilleries I Follow by NOM</p>
+      <div class="tequila-grid reveal">
+        <div class="tequila-card">
+          <p class="tequila-region">Arandas, Jalisco</p>
+          <p class="tequila-nom">NOM 1474 · 1499 · 1412 · 1465 · 1414 · 1468 · 1139</p>
+          <p class="tequila-brands">Tequila Ocho · Mijenta · Mi Casa · Corrido · Carrera · Yeyo · Alma del Jaguar · ArteNOM 1414 · Lalo · Tapatío · El Tesoro</p>
+        </div>
+        <div class="tequila-card">
+          <p class="tequila-region">Jesús María, Jalisco</p>
+          <p class="tequila-nom">NOM 1579 · 1580</p>
+          <p class="tequila-brands">G4 · Volans · Don Vicente · Primo · ArteNOM 1579 · General Gorostieta · Terralta · Tierra de Ensueño</p>
+        </div>
+        <div class="tequila-card">
+          <p class="tequila-region">Tequila, Jalisco</p>
+          <p class="tequila-nom">NOM 1502 · 1599 · 1108 · 1109 · 1493 · 1146</p>
+          <p class="tequila-brands">Partida · Atanasio · El Tequileño · Arette · Fortaleza · ArteNOM 1146 · Cimarrón · Fuentaseca · Don Fulano · Tears of Llorona</p>
+        </div>
+        <div class="tequila-card">
+          <p class="tequila-region">Amatitán, Jalisco</p>
+          <p class="tequila-nom">NOM 1646 · 1607 · 1614</p>
+          <p class="tequila-brands">Cabal · Onda · Cazcanes · Tres Agaves</p>
+        </div>
+        <div class="tequila-card">
+          <p class="tequila-region">El Arenal, Jalisco</p>
+          <p class="tequila-nom">NOM 1586 · 1123</p>
+          <p class="tequila-brands">Chamucos · El Gran Legado de Vida · Wild Common · Cascahuin · ArteNOM 1123 · Lágrimas del Valle · Montagave · Siembra Valles · Loco</p>
+        </div>
+        <div class="tequila-card">
+          <p class="tequila-region">San Julián · Atotonilco · Valle de Guadalupe</p>
+          <p class="tequila-nom">NOM 1584 · 1120 · 1533</p>
+          <p class="tequila-brands">Pasote · Tepozán · Siete Leguas · La Gritona</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAVELS -->
+<section id="travels">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Food Finds Across the Globe</p>
+      <h2 class="section-title">Wherever I go, <em>food</em> leads the way.</h2>
+      <div class="divider"></div>
+      <p style="font-size:0.98rem; color:var(--stone); line-height:1.85; max-width:640px; margin-bottom:3rem;">I've traveled across Mexico, Europe, and the US. The first thing I do in any new city is find somewhere worth eating — always chasing places where craft and tradition come together.</p>
+    </div>
+    <div class="travels-mosaic">
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img15.jpg" alt="Laughing at a colorful Mexican restaurant"><div class="travel-label">Oaxaca, Mexico</div></div>
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img16.jpeg" alt="Pajarete with goats — deep Mexico"><div class="travel-label">Baja California, Mexico</div></div>
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img17.jpeg" alt="Blue corn tlayuda in Oaxaca"><div class="travel-label">Mexico City</div></div>
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img18.jpg" alt="Fig and prosciutto pizza in Europe"><div class="travel-label">Spain</div></div>
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img19.jpg" alt="Tequila neat with cucumber at a distillery"><div class="travel-label">Oaxaca, Mexico</div></div>
+    </div>
+    <div class="travels-row2">
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img20.jpeg" alt="New York bagel sandwich"><div class="travel-label">New York City</div></div>
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img21.jpg" alt="Massive seafood platter with micheladas"><div class="travel-label">Orange County, CA</div></div>
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img22.jpg" alt="Scallop ceviche in green sauce"><div class="travel-label">Los Angeles, CA</div></div>
+      <div class="travel-cell reveal"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img23.jpg" alt="Beautiful ceviche with Modelo"><div class="travel-label">Oaxaca, Mexico</div></div>
+    </div>
+    <div class="photo-grid reveal" style="margin-top:0.75rem; grid-template-columns: repeat(2,1fr);">
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img24.jpg" alt="Fine dining tuna tartare"><div class="travel-label">Spain</div></div>
+      <div class="photo-grid-item" style="position:relative;overflow:hidden;"><img src="https://raw.githubusercontent.com/ojoanejo/ojoanejo-website/main/img25.jpeg" alt="Oaxaca tasting menu course"><div class="travel-label">Oaxaca, Mexico</div></div>
+      </div>
+  </div>
+</section>
+
+
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="reveal" style="max-width:640px; margin:0 auto; text-align:center;">
+      <p class="section-eyebrow">Let's Connect</p>
+      <h2 class="section-title">Open to <em>opportunities</em> and collaborations.</h2>
+      <div class="divider" style="margin:0 auto 2rem;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-bottom:2.5rem;">
+        <span class="contact-tag">Brand Ambassador</span>
+        <span class="contact-tag">Spirits Sales</span>
+        <span class="contact-tag">Distributor Rep</span>
+        <span class="contact-tag">Food &amp; Beverage</span>
+        <span class="contact-tag">Tequila</span>
+        <span class="contact-tag">Mexican Cuisine</span>
+        <span class="contact-tag">Collaborations</span>
+      </div>
+      <div style="margin-bottom:2rem;">
+        <a href="https://drive.google.com/file/d/1NAge5w-FtrZmdDXu3yQaqYqNHvoEPPxd/view?usp=sharing" target="_blank" style="display:inline-block; font-size:0.78rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--agave); border:1px solid var(--agave); padding:0.65rem 1.75rem; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.background='var(--agave)';this.style.color='var(--cream)'" onmouseout="this.style.background='transparent';this.style.color='var(--agave)'">Download Resume</a>
+      </div>
+      <div class="contact-items" style="align-items:center;">
+        <a href="mailto:anthonypadilla580@gmail.com" class="contact-item">
+          <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          anthonypadilla580@gmail.com
+        </a>
+        <a href="tel:6263535796" class="contact-item">
+          <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 .02h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span>
+          (626) 353-5796
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>© 2026 <span>Anthony Padilla</span> &nbsp;·&nbsp; Built with passion for food, drink, and tradition.</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
